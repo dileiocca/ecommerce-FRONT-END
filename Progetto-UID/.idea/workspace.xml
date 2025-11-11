@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="71731cfb-d6d2-4761-ac17-76d56d1d8db1" name="Changes" comment="icona al centro" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="package.json" />
+        <option value="CSS File" />
+        <option value="FxmlFile" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 4
+}</component>
+  <component name="ProjectId" id="2p4o14PHNITCqbTkzC55k9VVsO4" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.AdminPasswordGenerator.executor&quot;: &quot;Run&quot;,
+    &quot;Application.FlexFit.executor&quot;: &quot;Run&quot;,
+    &quot;Application.HelloApplication.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;mainD&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/dilettaiocca/Documents/GitHub/Progetto-UID&quot;,
+    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Libraries&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.3643678&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/main/resources/styles/client/dark" />
+      <recent name="$PROJECT_DIR$/src/main/resources/styles/admin/light" />
+      <recent name="$PROJECT_DIR$/src/main/resources/styles/dark" />
+      <recent name="$PROJECT_DIR$/src/main/resources/styles/light" />
+      <recent name="$PROJECT_DIR$/src/main/resources/styles/admin" />
+    </key>
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="it.unical.informatica.progettouid.controller" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Application.FlexFit">
+    <configuration name="AdminPasswordGenerator" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="it.unical.informatica.progettouid.util.AdminPasswordGenerator" />
+      <module name="FlexFitGym" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="it.unical.informatica.progettouid.controller.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="FlexFit" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="it.unical.informatica.progettouid.FlexFit" />
+      <module name="FlexFitGym" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="it.unical.informatica.progettouid.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.FlexFit" />
+        <item itemvalue="Application.AdminPasswordGenerator" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9f38398b9061-39b83d9b5494-intellij.indexing.shared.core-IU-241.15989.150" />
+        <option value="bundled-js-predefined-1d06a55b98c1-91d5c284f522-JavaScript-IU-241.15989.150" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="71731cfb-d6d2-4761-ac17-76d56d1d8db1" name="Changes" comment="" />
+      <created>1732034489935</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1732034489935</updated>
+      <workItem from="1732034490940" duration="2208000" />
+      <workItem from="1732036747682" duration="4246000" />
+      <workItem from="1732541398889" duration="26956000" />
+      <workItem from="1733758926222" duration="20745000" />
+      <workItem from="1734020362073" duration="11699000" />
+      <workItem from="1734357806394" duration="9854000" />
+      <workItem from="1734613883934" duration="50392000" />
+      <workItem from="1736030980495" duration="16000" />
+      <workItem from="1737141318727" duration="2193000" />
+      <workItem from="1737191759008" duration="2000" />
+      <workItem from="1737218129339" duration="644000" />
+      <workItem from="1737297074520" duration="6133000" />
+      <workItem from="1737387901344" duration="13367000" />
+      <workItem from="1737487419082" duration="3104000" />
+      <workItem from="1737716643723" duration="16102000" />
+    </task>
+    <task id="LOCAL-00001" summary="aggiunti controller admin">
+      <option name="closed" value="true" />
+      <created>1734005595471</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1734005595471</updated>
+    </task>
+    <task id="LOCAL-00002" summary="aggiunta l'inizializzazione degli admin, risolti problemi nel caricamento della dashboardAdmin + css">
+      <option name="closed" value="true" />
+      <created>1734461707277</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1734461707277</updated>
+    </task>
+    <task id="LOCAL-00003" summary="aggiunta l'inizializzazione degli admin, risolti problemi nel caricamento della dashboardAdmin + css">
+      <option name="closed" value="true" />
+      <created>1735227938064</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1735227938064</updated>
+    </task>
+    <task id="LOCAL-00004" summary="risolto problemi legati al merge + css">
+      <option name="closed" value="true" />
+      <created>1735305388858</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1735305388858</updated>
+    </task>
+    <task id="LOCAL-00005" summary="check in controller + connessione al DB. Aggiunto css della pagina billing">
+      <option name="closed" value="true" />
+      <created>1735396374679</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1735396374679</updated>
+    </task>
+    <task id="LOCAL-00006" summary="css">
+      <option name="closed" value="true" />
+      <created>1735914957895</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1735914957895</updated>
+    </task>
+    <task id="LOCAL-00007" summary="css">
+      <option name="closed" value="true" />
+      <created>1735924389004</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1735924389004</updated>
+    </task>
+    <task id="LOCAL-00008" summary="sistemato lato admin + impostazioni e account">
+      <option name="closed" value="true" />
+      <created>1737394349555</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1737394349555</updated>
+    </task>
+    <task id="LOCAL-00009" summary="css">
+      <option name="closed" value="true" />
+      <created>1737484009227</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1737484009227</updated>
+    </task>
+    <task id="LOCAL-00010" summary="risolto checkin">
+      <option name="closed" value="true" />
+      <created>1737485719742</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1737485719742</updated>
+    </task>
+    <task id="LOCAL-00011" summary="css pt + aggiungi membro fxml. (da rivedere i controller)">
+      <option name="closed" value="true" />
+      <created>1737734916718</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1737734916718</updated>
+    </task>
+    <task id="LOCAL-00012" summary="sistemato problema password aggiungipt e aggiunti pt nel db">
+      <option name="closed" value="true" />
+      <created>1737745009756</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1737745009756</updated>
+    </task>
+    <task id="LOCAL-00013" summary="icona al centro">
+      <option name="closed" value="true" />
+      <created>1737745491814</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1737745491814</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="aggiunti controller admin" />
+    <MESSAGE value="aggiunta l'inizializzazione degli admin, risolti problemi nel caricamento della dashboardAdmin + css" />
+    <MESSAGE value="risolto problemi legati al merge + css" />
+    <MESSAGE value="check in controller + connessione al DB. Aggiunto css della pagina billing" />
+    <MESSAGE value="sistemato lato admin + impostazioni e account" />
+    <MESSAGE value="css" />
+    <MESSAGE value="risolto checkin" />
+    <MESSAGE value="css pt + aggiungi membro fxml. (da rivedere i controller)" />
+    <MESSAGE value="sistemato problema password aggiungipt e aggiunti pt nel db" />
+    <MESSAGE value="icona al centro" />
+    <option name="LAST_COMMIT_MESSAGE" value="icona al centro" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/it/unical/informatica/progettouid/controller/client/PrenotazionePTController.java</url>
+          <line>37</line>
+          <option name="timeStamp" value="3" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>
