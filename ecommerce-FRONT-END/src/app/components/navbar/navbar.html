@@ -1,0 +1,37 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <!-- Logo minimale -->
+    <a routerLink="/" class="logo">
+      <span class="logo-text">UNDERTYPE</span>
+      <span class="logo-subtitle">VINTAGE</span>
+    </a>
+
+    <!-- Menu centrale -->
+    <ul class="nav-menu">
+      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">HOME</a></li>
+      <li><a routerLink="/catalogo" routerLinkActive="active">SHOP</a></li>
+
+      <ng-container *ngIf="isAuthenticated$ | async">
+        <li><a routerLink="/carrello" routerLinkActive="active">CART</a></li>
+        <li><a routerLink="/profilo" routerLinkActive="active">PROFILE</a></li>
+
+        <li *ngIf="isAdmin$ | async">
+          <a routerLink="/admin" routerLinkActive="active" class="admin-link">ADMIN</a>
+        </li>
+      </ng-container>
+    </ul>
+
+    <!-- Auth buttons -->
+    <div class="nav-auth">
+      <ng-container *ngIf="isAuthenticated$ | async; else notAuth">
+        <span class="user-greeting">{{ userName$ | async }}</span>
+        <button (click)="logout()" class="btn-logout">LOGOUT</button>
+      </ng-container>
+
+      <ng-template #notAuth>
+        <a routerLink="/login" class="btn-auth">LOGIN</a>
+        <a routerLink="/register" class="btn-auth btn-primary">SIGN UP</a>
+      </ng-template>
+    </div>
+  </div>
+</nav>

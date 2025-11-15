@@ -1,0 +1,146 @@
+<!-- Sezione Hero -->
+<div class="hero-section">
+  <h1 class="hero-title">STREETWEAR COLLECTION</h1>
+  <p class="hero-subtitle">Scopri le ultime tendenze dello streetwear e pezzi vintage unici</p>
+</div>
+
+<!-- Container principale -->
+<div class="catalogo-container">
+
+  <!-- Sidebar filtri -->
+  <aside class="sidebar">
+    <div class="filter-section">
+      <h3 class="filter-title">Filtri</h3>
+
+      <!-- Ricerca -->
+      <div class="search-box">
+        <input
+          type="text"
+          [(ngModel)]="searchTerm"
+          (input)="onSearchChange()"
+          placeholder="Cerca prodotti..."
+          class="search-input"
+        >
+      </div>
+
+      <!-- Categorie -->
+      <div class="filter-group">
+        <h4 class="filter-subtitle">Categorie</h4>
+        <div class="category-list">
+          <button
+            *ngFor="let cat of categorie"
+            (click)="filtraPerCategoria(cat)"
+            [class.active]="categoriaSelezionata === cat"
+            class="category-btn"
+          >
+            {{ cat }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Prezzo -->
+      <div class="filter-group">
+        <h4 class="filter-subtitle">Prezzo</h4>
+        <div class="price-inputs">
+          <input
+            type="number"
+            [(ngModel)]="prezzoMin"
+            (change)="onPrezzoChange()"
+            placeholder="Min"
+            class="price-input"
+          >
+          <span class="price-separator">-</span>
+          <input
+            type="number"
+            [(ngModel)]="prezzoMax"
+            (change)="onPrezzoChange()"
+            placeholder="Max"
+            class="price-input"
+          >
+        </div>
+      </div>
+
+      <!-- Reset -->
+      <button (click)="resetFiltri()" class="reset-btn">
+        Reset Filtri
+      </button>
+    </div>
+  </aside>
+
+  <!-- Area prodotti -->
+  <main class="products-area">
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="results-count">
+        {{ prodottiFiltrati.length }} prodotti trovati
+      </div>
+
+      <div class="sort-box">
+        <label for="ordinamento">Ordina per:</label>
+        <select
+          id="ordinamento"
+          [(ngModel)]="ordinamento"
+          (change)="onOrdinamentoChange()"
+          class="sort-select"
+        >
+          <option value="default">Predefinito</option>
+          <option value="prezzo-asc">Prezzo: basso a alto</option>
+          <option value="prezzo-desc">Prezzo: alto a basso</option>
+          <option value="nome-asc">Nome: A-Z</option>
+          <option value="nome-desc">Nome: Z-A</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="isLoading" class="loading-container">
+      <div class="spinner"></div>
+      <p>Caricamento prodotti...</p>
+    </div>
+
+    <!-- Error -->
+    <div *ngIf="errorMessage && !isLoading" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <!-- Griglia prodotti -->
+    <div *ngIf="!isLoading && !errorMessage" class="products-grid">
+
+      <!-- Nessun risultato -->
+      <div *ngIf="prodottiFiltrati.length === 0" class="no-results">
+        <p>Nessun prodotto trovato con i filtri selezionati</p>
+        <button (click)="resetFiltri()" class="reset-btn-alt">Reset Filtri</button>
+      </div>
+
+      <!-- Card prodotti -->
+      <div *ngFor="let prodotto of prodottiFiltrati" class="product-card">
+        <div class="product-image-container" (click)="visualizzaDettagli(prodotto)">
+          <img
+            [src]="prodotto.immagine || 'assets/placeholder.jpg'"
+            [alt]="prodotto.nome"
+            class="product-image"
+          >
+          <div class="product-overlay">
+            <span class="view-details">Vedi dettagli</span>
+          </div>
+        </div>
+
+        <div class="product-info">
+          <div class="product-brand">{{ prodotto.marca || 'Brand' }}</div>
+          <h3 class="product-name">{{ prodotto.nome }}</h3>
+          <p class="product-category">{{ prodotto.categoria }}</p>
+          <div class="product-footer">
+            <span class="product-price">€{{ prodotto.prezzo.toFixed(2) }}</span>
+            <button
+              (click)="aggiungiAlCarrello(prodotto)"
+              class="add-to-cart-btn"
+            >
+              Aggiungi
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,358 @@
+<div class="admin-container">
+  <!-- Header -->
+  <header class="admin-header">
+    <h1>🛠️ Pannello Amministratore</h1>
+    <button class="btn-back" (click)="router.navigate(['/catalogo'])">
+      ← Torna al Catalogo
+    </button>
+  </header>
+
+  <!-- Messaggi di successo/errore -->
+  <div class="messages-container">
+    <!-- Messaggio generale -->
+    <div *ngIf="message" [ngClass]="'alert alert-' + message.type">
+      <span *ngIf="message.type === 'success'">✅</span>
+      <span *ngIf="message.type === 'error'">❌</span>
+      {{ message.text }}
+    </div>
+
+    <!-- Messaggio di successo (vecchio stile) -->
+    <div *ngIf="successMessage" class="alert alert-success">
+      ✅ {{ successMessage }}
+    </div>
+
+    <!-- Messaggio di errore (vecchio stile) -->
+    <div *ngIf="errorMessage" class="alert alert-error">
+      ❌ {{ errorMessage }}
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    <p>⏳ Caricamento in corso...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error" class="error-message">
+    ❌ {{ error }}
+  </div>
+
+  <!-- Content -->
+  <div *ngIf="!loading && !error" class="admin-content">
+    <!-- Tabs Navigation -->
+    <nav class="admin-tabs">
+      <button
+        [class.active]="activeTab === 'profile'"
+        (click)="setActiveTab('profile')"
+      >
+        👤 Profilo
+      </button>
+      <button
+        [class.active]="activeTab === 'dashboard'"
+        (click)="setActiveTab('dashboard')"
+      >
+        📊 Dashboard
+      </button>
+      <button
+        [class.active]="activeTab === 'manage-products'"
+        (click)="setActiveTab('manage-products')"
+      >
+        📦 Gestione Prodotti
+      </button>
+      <button
+        [class.active]="activeTab === 'manage-users'"
+        (click)="setActiveTab('manage-users')"
+      >
+        👥 Gestione Utenti
+      </button>
+    </nav>
+
+    <!-- Tab: Profilo -->
+    <div *ngIf="activeTab === 'profile'" class="tab-content">
+      <h2>👤 Il Mio Profilo</h2>
+      <div class="profile-info" *ngIf="user">
+        <p><strong>Nome:</strong> {{ user.nome }}</p>
+        <p><strong>Cognome:</strong> {{ user.cognome }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Ruolo:</strong> <span class="badge">Amministratore</span></p>
+      </div>
+
+      <!-- Indirizzi -->
+      <div class="section">
+        <h3>📍 I Miei Indirizzi</h3>
+        <div *ngIf="indirizzi.length === 0" class="empty-state">
+          Nessun indirizzo salvato
+        </div>
+        <div *ngFor="let addr of indirizzi" class="card">
+          <p><strong>{{ addr.nomeVia }}, {{ addr.civico }}</strong></p>
+          <p>{{ addr.citta }}, {{ addr.provincia }} {{ addr.cap }}</p>
+          <p>{{ addr.citta }}</p>
+          <button class="btn-danger" (click)="removeAddress(addr.id)">
+            🗑️ Rimuovi
+          </button>
+        </div>
+      </div>
+
+      <!-- Metodi di Pagamento -->
+      <div class="section">
+        <h3>💳 I Miei Metodi di Pagamento</h3>
+        <div *ngIf="metodiPagamento.length === 0" class="empty-state">
+          Nessun metodo di pagamento salvato
+        </div>
+        <div *ngFor="let metodo of metodiPagamento" class="card">
+          <p><strong>{{ metodo.tipoPagamento }}</strong></p>
+          <p *ngIf="metodo.numeroCarta">
+            **** **** **** {{ getUltime4Cifre(metodo.numeroCarta) }}
+          </p>
+          <button class="btn-danger" (click)="removePaymentMethod(metodo.id)">
+            🗑️ Rimuovi
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Dashboard -->
+    <div *ngIf="activeTab === 'dashboard'" class="tab-content">
+      <h2>📊 Dashboard</h2>
+      <div *ngIf="loadingAdmin" class="loading">Caricamento dati...</div>
+      <div *ngIf="dashboardData" class="dashboard-stats">
+        <div class="stat-card">
+          <h3>👥 Utenti Totali</h3>
+          <p class="stat-number">{{ dashboardData.utentiTotali }}</p>
+        </div>
+        <div class="stat-card">
+          <h3>📦 Ordini Totali</h3>
+          <p class="stat-number">{{ dashboardData.ordiniTotali }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Gestione Prodotti -->
+    <div *ngIf="activeTab === 'manage-products'" class="tab-content">
+      <h2>📦 Gestione Prodotti</h2>
+
+      <!-- Form Aggiungi/Modifica Prodotto -->
+      <div class="product-form">
+        <h3>➕ Aggiungi Nuovo Prodotto</h3>
+        <form>
+          <!-- Nome -->
+          <div class="form-group">
+            <label>Nome Prodotto</label>
+            <input
+              type="text"
+              [(ngModel)]="prodotto.nome"
+              name="nome"
+              class="form-control"
+              placeholder="Es: T-shirt Nike"
+              required
+            />
+          </div>
+
+          <!-- Marca -->
+          <div class="form-group">
+            <label>Marca</label>
+            <input
+              type="text"
+              [(ngModel)]="prodotto.marca"
+              name="marca"
+              class="form-control"
+              placeholder="Es: Nike"
+              required
+            />
+          </div>
+
+          <!-- Categoria -->
+          <div class="form-group">
+            <label>Categoria</label>
+            <select [(ngModel)]="prodotto.categoria" class="form-control" name="categoria" required>
+              <option value="">Seleziona una categoria</option>
+              <option *ngFor="let cat of categorie" [value]="cat.nome">
+                {{ cat.nome }}
+              </option>
+            </select>
+          </div>
+
+          <!-- Prezzo -->
+          <div class="form-group">
+            <label>Prezzo (€)</label>
+            <input
+              type="number"
+              [(ngModel)]="prodotto.prezzo"
+              name="prezzo"
+              class="form-control"
+              placeholder="29.99"
+              step="0.01"
+              min="0"
+              required
+            />
+          </div>
+
+          <!-- Descrizione -->
+          <div class="form-group">
+            <label>Descrizione</label>
+            <textarea
+              [(ngModel)]="prodotto.descrizione"
+              name="descrizione"
+              class="form-control"
+              rows="4"
+              placeholder="Descrizione dettagliata del prodotto..."
+              required
+            ></textarea>
+          </div>
+
+          <!-- URL Immagine -->
+          <div class="form-group">
+            <label>URL Immagine</label>
+            <input
+              type="text"
+              [(ngModel)]="prodotto.immagine"
+              name="immagine"
+              class="form-control"
+              placeholder="https://..."
+            />
+          </div>
+
+          <!-- Anteprima Immagine -->
+          <div *ngIf="prodotto.immagine" class="image-preview">
+            <img [src]="prodotto.immagine" alt="Preview" (error)="prodotto.immagine = ''" />
+          </div>
+
+          <!-- Disponibilità (Taglie e Colori) -->
+          <div class="form-group">
+            <label>Disponibilità (Taglie e Colori)</label>
+
+            <div class="disponibilita-list">
+              <div *ngFor="let disp of disponibilita; let i = index" class="variante-item">
+                <button
+                  type="button"
+                  class="btn-remove"
+                  *ngIf="disponibilita.length > 1"
+                  title="Rimuovi"
+                  (click)="rimuoviDisponibilita(i)"
+                >
+                  ❌
+                </button>
+
+                <!-- Taglia -->
+                <div class="input-group">
+                  <label>Taglia</label>
+                  <select [(ngModel)]="disp.taglia" [name]="'taglia' + i" class="form-control">
+                    <option value="">Seleziona</option>
+                    <option *ngFor="let t of taglie" [value]="t">{{ t }}</option>
+                  </select>
+                </div>
+
+                <!-- Colore -->
+                <div class="input-group">
+                  <label>Colore</label>
+                  <select [(ngModel)]="disp.colore" [name]="'colore' + i" class="form-control">
+                    <option value="">Seleziona</option>
+                    <option *ngFor="let c of colori" [value]="c">{{ c }}</option>
+                  </select>
+                </div>
+
+                <!-- Quantità -->
+                <div class="input-group">
+                  <label>Quantità</label>
+                  <input
+                    type="number"
+                    [(ngModel)]="disp.quantita"
+                    [name]="'quantita' + i"
+                    class="form-control"
+                    min="0"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="btn-add-variant"
+              (click)="aggiungiNuovaDisponibilita()"
+            >
+              ➕ Aggiungi altra variante
+            </button>
+          </div>
+
+          <!-- Pulsanti -->
+          <div class="form-actions">
+            <button
+              type="button"
+              class="btn-primary"
+              (click)="salvaProdotto()"
+              [disabled]="isLoading"
+            >
+              <span *ngIf="!isLoading">💾 Salva Prodotto</span>
+              <span *ngIf="isLoading">⏳ Salvataggio in corso...</span>
+            </button>
+            <button type="button" class="btn-reset" (click)="resetForm()" [disabled]="isLoading">
+              🔄 Reset
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Lista Prodotti -->
+      <div class="products-list">
+        <h3>📋 Lista Prodotti</h3>
+        <div *ngIf="loadingAdmin" class="loading">Caricamento prodotti...</div>
+        <div *ngIf="products.length === 0 && !loadingAdmin" class="empty-state">
+          Nessun prodotto disponibile
+        </div>
+        <div class="products-grid">
+          <div *ngFor="let prod of products" class="product-card">
+            <img [src]="prod.urlImage" [alt]="prod.nome" class="product-image" />
+            <div class="product-info">
+              <h4>{{ prod.nome }}</h4>
+              <p class="product-brand">{{ prod.marca }}</p>
+              <p class="product-price">€{{ prod.prezzo }}</p>
+              <div class="product-actions">
+                <button class="btn-edit" (click)="editProduct(prod)">
+                  ✏️ Modifica
+                </button>
+                <button class="btn-danger" (click)="deleteProduct(prod.id)">
+                  🗑️ Elimina
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Gestione Utenti -->
+    <div *ngIf="activeTab === 'manage-users'" class="tab-content">
+      <h2>👥 Gestione Utenti</h2>
+      <div *ngIf="loadingAdmin" class="loading">Caricamento utenti...</div>
+      <div *ngIf="users.length === 0 && !loadingAdmin" class="empty-state">
+        Nessun utente trovato
+      </div>
+      <div class="users-table">
+        <table *ngIf="users.length > 0">
+          <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Cognome</th>
+            <th>Email</th>
+            <th>Azioni</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr *ngFor="let u of users">
+            <td>{{ u.id }}</td>
+            <td>{{ u.nome }}</td>
+            <td>{{ u.cognome }}</td>
+            <td>{{ u.email }}</td>
+            <td>
+              <button class="btn-danger" (click)="bannaUtente(u.id)">
+                🚫 Banna
+              </button>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

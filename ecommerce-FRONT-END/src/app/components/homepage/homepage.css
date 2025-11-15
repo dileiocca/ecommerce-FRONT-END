@@ -1,0 +1,265 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Bebas+Neue&display=swap');
+
+.homepage {
+  background: #000;
+  color: #fff;
+}
+
+/* Hero Section */
+.hero {
+  min-height: 85vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  padding: 4rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+.hero-content {
+  max-width: 600px;
+}
+
+.hero-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  color: #ff8c00;
+  font-weight: 600;
+  text-transform: uppercase;
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 1px solid #ff8c00;
+  margin-bottom: 2rem;
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 5rem;
+  line-height: 0.9;
+  margin-bottom: 1.5rem;
+  letter-spacing: 2px;
+}
+
+.hero-highlight {
+  color: #ff8c00;
+}
+
+.hero-description {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.1rem;
+  color: #999;
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+  max-width: 500px;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-hero {
+  font-family: 'Space Grotesk', sans-serif;
+  padding: 1rem 2.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: #ff8c00;
+  color: #000;
+  border: none;
+  transition: all 0.3s;
+  display: inline-block;
+}
+
+.btn-hero:hover {
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+.btn-hero-secondary {
+  font-family: 'Space Grotesk', sans-serif;
+  padding: 1rem 2.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: transparent;
+  color: #fff;
+  border: 1px solid #333;
+  transition: all 0.3s;
+  display: inline-block;
+}
+
+.btn-hero-secondary:hover {
+  border-color: #fff;
+  transform: translateY(-2px);
+}
+
+.hero-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-placeholder {
+  width: 100%;
+  aspect-ratio: 4/5;
+  background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+  border: 1px solid #222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.image-placeholder::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 140, 0, 0.1), transparent);
+  animation: shine 3s infinite;
+}
+
+@keyframes shine {
+  to {
+    left: 100%;
+  }
+}
+
+.placeholder-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 8rem;
+  color: #1a1a1a;
+  letter-spacing: 10px;
+}
+
+/* Features Grid */
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  background: #ff8c00;
+  padding: 0;
+  margin: 4rem 0;
+}
+
+.feature-item {
+  background: #000;
+  padding: 3rem 2rem;
+  text-align: center;
+  transition: background 0.3s;
+}
+
+.feature-item:hover {
+  background: #0a0a0a;
+}
+
+.feature-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3rem;
+  color: #ff8c00;
+  margin-bottom: 1rem;
+  line-height: 1;
+}
+
+.feature-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+}
+
+.feature-desc {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.9rem;
+  color: #999;
+  line-height: 1.6;
+}
+
+/* CTA Section */
+.cta-section {
+  padding: 8rem 2rem;
+  text-align: center;
+  background: #0a0a0a;
+  border-top: 1px solid #222;
+}
+
+.cta-content {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.cta-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 4rem;
+  letter-spacing: 3px;
+  margin-bottom: 1rem;
+}
+
+.cta-text {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.1rem;
+  color: #999;
+  margin-bottom: 2.5rem;
+}
+
+.btn-cta {
+  font-family: 'Space Grotesk', sans-serif;
+  padding: 1.2rem 3rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: #ff8c00;
+  color: #000;
+  border: none;
+  transition: all 0.3s;
+  display: inline-block;
+}
+
+.btn-cta:hover {
+  background: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 40px rgba(255, 140, 0, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .hero-title {
+    font-size: 3.5rem;
+  }
+
+  .features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-title {
+    font-size: 2.8rem;
+  }
+
+  .cta-title {
+    font-size: 2.5rem;
+  }
+}

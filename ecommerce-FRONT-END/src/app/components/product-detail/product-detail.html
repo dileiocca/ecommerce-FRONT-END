@@ -1,0 +1,137 @@
+<!-- Loading State -->
+<div class="loading-container" *ngIf="isLoading">
+  <div class="spinner"></div>
+  <p>Caricamento prodotto...</p>
+</div>
+
+<!-- Error State -->
+<div class="error-container" *ngIf="errorMessage && !isLoading">
+  <div class="error-content">
+    <h2>❌ {{ errorMessage }}</h2>
+    <p>Il prodotto che stai cercando non è disponibile.</p>
+    <button class="btn-back-error" (click)="tornaAlCatalogo()">
+      Torna al Catalogo
+    </button>
+  </div>
+</div>
+
+<!-- Product Detail -->
+<div class="product-detail-container" *ngIf="prodotto && !isLoading">
+
+  <!-- Breadcrumb / Back Button -->
+  <div class="breadcrumb">
+    <button class="back-btn" (click)="tornaAlCatalogo()">
+      <span class="back-icon">←</span>
+      Torna al catalogo
+    </button>
+  </div>
+
+  <!-- Main Content -->
+  <div class="detail-content">
+
+    <!-- Product Image -->
+    <div class="image-section">
+      <div class="main-image">
+        <img
+          [src]="prodotto.immagine || 'assets/placeholder.jpg'"
+          [alt]="prodotto.nome"
+          class="product-image"
+        >
+      </div>
+    </div>
+
+    <!-- Product Info -->
+    <div class="info-section">
+
+      <!-- Brand & Category -->
+      <div class="product-meta">
+        <span class="brand" *ngIf="prodotto.marca">{{ prodotto.marca }}</span>
+        <span class="category">{{ prodotto.categoria }}</span>
+      </div>
+
+      <!-- Product Name -->
+      <h1 class="product-name">{{ prodotto.nome }}</h1>
+
+      <!-- Price -->
+      <div class="price-section">
+        <span class="price">€{{ prodotto.prezzo.toFixed(2) }}</span>
+      </div>
+
+      <!-- Description -->
+      <div class="description-section" *ngIf="prodotto.descrizione">
+        <h3>Descrizione</h3>
+        <p>{{ prodotto.descrizione }}</p>
+      </div>
+
+      <!-- Size Selection -->
+      <div class="size-section">
+        <label class="section-label">Seleziona Taglia</label>
+        <div class="size-grid">
+          <button
+            *ngFor="let taglia of taglie"
+            [class.selected]="tagliaSelezionata === taglia"
+            (click)="tagliaSelezionata = taglia"
+            class="size-btn"
+          >
+            {{ taglia }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Quantity Selection -->
+      <div class="quantity-section">
+        <label class="section-label">Quantità</label>
+        <div class="quantity-control">
+          <button
+            class="qty-btn"
+            (click)="decrementaQuantita()"
+            [disabled]="quantita <= 1"
+          >
+            -
+          </button>
+          <span class="qty-display">{{ quantita }}</span>
+          <button
+            class="qty-btn"
+            (click)="incrementaQuantita()"
+            [disabled]="quantita >= 10"
+          >
+            +
+          </button>
+        </div>
+      </div>
+
+      <!-- Add to Cart Button -->
+      <div class="action-section">
+        <button
+          class="btn-add-to-cart"
+          (click)="aggiungiAlCarrello()"
+          [disabled]="isAddingToCart"
+        >
+          <span *ngIf="!isAddingToCart">🛒 Aggiungi al Carrello</span>
+          <span *ngIf="isAddingToCart">Aggiunta in corso...</span>
+        </button>
+
+        <button class="btn-view-cart" (click)="vaiAlCarrello()">
+          Vai al Carrello
+        </button>
+      </div>
+
+      <!-- Additional Info -->
+      <div class="additional-info">
+        <div class="info-item">
+          <span class="info-icon">🚚</span>
+          <span>Spedizione gratuita sopra €50</span>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">↩️</span>
+          <span>Reso gratuito entro 30 giorni</span>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">✓</span>
+          <span>Prodotto autentico garantito</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
